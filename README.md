@@ -1,82 +1,37 @@
 # AWS EKS Microservices Platform
 
-A containerized microservices application deployed on **Amazon EKS**, demonstrating Kubernetes orchestration, AWS load balancing, Helm-based deployments, and application monitoring.
+A production-style microservices platform deployed on **Amazon EKS**, built to demonstrate container orchestration, cloud-native networking, and scalable application deployment on AWS.
 
-## Tech Stack
+## Overview
 
-* **Cloud:** AWS, Amazon EKS
-* **Containers:** Docker
-* **Orchestration:** Kubernetes
-* **Deployment:** Helm
-* **Load Balancing:** AWS Load Balancer Controller, ALB
-* **Databases:** MongoDB, MySQL
-* **Monitoring:** Prometheus
-* **CI/CD:** GitHub Actions
+The project consists of multiple independent microservices running as containers and orchestrated through Kubernetes on Amazon EKS.
+
+The application includes services for the web frontend, catalogue, cart, user management, payments, shipping, dispatch, and ratings, along with MongoDB and MySQL databases.
 
 ## Architecture
 
-```text
-                    Internet
-                       |
-                       v
-              AWS Application Load Balancer
-                       |
-                       v
-                  Amazon EKS
-                       |
-        +--------------+--------------+
-        |              |              |
-       Web        Microservices    Databases
-                     |
-       +------+------+------+------+
-       |      |      |      |      |
-     Cart   User  Payment Shipping Catalogue
-```
+**Users → AWS Application Load Balancer → Amazon EKS → Microservices → Databases**
 
-## Microservices
+The platform uses the **AWS Load Balancer Controller** to integrate Kubernetes Ingress with AWS Application Load Balancers.
 
-* Web
-* Catalogue
-* Cart
-* User
-* Payment
-* Shipping
-* Dispatch
-* Ratings
+## Technology Stack
 
-## Deployment
+**AWS · EKS · Kubernetes · Docker · Helm · AWS Load Balancer Controller · MongoDB · MySQL · Prometheus · GitHub Actions**
 
-Connect to the EKS cluster:
+## Key Features
 
-```bash
-aws eks update-kubeconfig \
-  --region us-east-1 \
-  --name <cluster-name>
-```
+* Microservices-based application architecture
+* Containerized workloads using Docker
+* Kubernetes orchestration on Amazon EKS
+* AWS Application Load Balancer integration
+* Helm-based application management
+* Prometheus-compatible application metrics
+* Multiple backend services with independent deployments
+* Load-generation support for performance testing
 
-Deploy the application:
+## Project Structure
 
-```bash
-kubectl apply -f EKS/
-```
-
-Verify:
-
-```bash
-kubectl get pods
-kubectl get svc
-kubectl get ingress
-```
-
-## Key Highlights
-
-* Deployed a multi-service application on Amazon EKS
-* Containerized services using Docker
-* Configured Kubernetes networking and service discovery
-* Integrated AWS Application Load Balancer
-* Used Helm for Kubernetes application management
-* Added Prometheus-compatible application metrics
-* Included load-generation support for testing
+The repository contains the application source code, Docker configurations, Kubernetes manifests, Helm charts, and deployment configurations for different Kubernetes environments.
 
 ## License
 
