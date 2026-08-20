@@ -12,8 +12,8 @@ The application includes services for the web frontend, catalogue, cart, user ma
 
 **Users → AWS Application Load Balancer → Amazon EKS → Microservices → Databases**
 
-![Architecture Diagram](./<img width="1408" height="703" alt="architecture-diagram" src="https://github.com/user-attachments/assets/f6c657b7-3ba7-42d5-8e38-10bc9ebf4937" />
-)
+/<img width="1408" height="703" alt="architecture-diagram" src="https://github.com/user-attachments/assets/f6c657b7-3ba7-42d5-8e38-10bc9ebf4937" />
+
 
 The platform uses the **AWS Load Balancer Controller** to integrate Kubernetes Ingress with AWS Application Load Balancers.
 
